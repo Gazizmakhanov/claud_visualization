@@ -1,0 +1,19 @@
+{
+  "name": "interactive-viz",
+  "version": "0.1.0",
+  "description": "A dependency-free SVG visualization library with a draggable playhead for scrubbing through data and draggable points for adjusting values directly on the chart.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./style.css": "./src/style.css"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test 'test/**/*.test.js'",
+    "demo": "node -e \"console.log('Serve the demo/ directory with any static file server, e.g. npx serve demo')\""
+  },
+  "license": "MIT"
+}

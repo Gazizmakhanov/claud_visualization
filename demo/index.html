@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Interactive Chart Demo</title>
+  <link rel="stylesheet" href="../src/style.css" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      color: #22252a;
+    }
+    #chart {
+      border: 1px solid #e3e6ec;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    p.hint {
+      color: #6b7178;
+      font-size: 14px;
+    }
+    pre#log {
+      background: #f5f6f8;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Interactive Chart</h1>
+  <p class="hint">
+    Drag the orange handle below the chart to move through the data points.
+    Drag any blue point up or down to adjust its value directly on the chart.
+  </p>
+  <div id="chart"></div>
+  <h3>Event log</h3>
+  <pre id="log"></pre>
+
+  <script type="module">
+    import { InteractiveChart } from '../src/index.js';
+
+    const log = document.getElementById('log');
+    const write = (msg) => {
+      log.textContent = `${msg}\n${log.textContent}`.split('\n').slice(0, 20).join('\n');
+    };
+
+    const chart = new InteractiveChart('#chart', {
+      data: [
+        { label: 'Mon', value: 12 },
+        { label: 'Tue', value: 19 },
+        { label: 'Wed', value: 8 },
+        { label: 'Thu', value: 24 },
+        { label: 'Fri', value: 16 },
+        { label: 'Sat', value: 30 },
+        { label: 'Sun', value: 22 },
+      ],
+      width: 640,
+      height: 320,
+      min: 0,
+      max: 35,
+      onScrub: (index, value) => write(`scrub -> index ${index}, value ${value.toFixed(1)}`),
+      onChange: (index, value) => write(`change -> index ${index}, value ${value.toFixed(1)}`),
+    });
+
+    window.chart = chart;
+  </script>
+</body>
+</html>
