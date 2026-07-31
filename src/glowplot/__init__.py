@@ -1,10 +1,10 @@
-"""auroraplot — luminous, dark-canvas charts built on matplotlib.
+"""glowplot — luminous, dark-canvas charts built on matplotlib.
 
 A tiny visualization library with one job: make good-looking charts that
 share a single aurora-borealis aesthetic, with almost no styling code on
 your side.
 
-    import auroraplot as ap
+    import glowplot as ap
 
     ap.glowline([3, 7, 4, 9, 6, 11], title="Signups").save("signups.png")
     ap.radial_bars(["Mon", "Tue", "Wed"], [12, 19, 8]).save("week.png")

@@ -1,8 +1,8 @@
-# auroraplot
+# glowplot
 
 **Luminous, dark-canvas charts with a single aurora-borealis aesthetic — built on matplotlib.**
 
-`auroraplot` is a tiny Python visualization library with one job: make
+`glowplot` is a tiny Python visualization library with one job: make
 good-looking charts that all share one visual identity, with almost no
 styling code on your side. Every chart is drawn on a deep night-sky canvas
 with data rendered in glowing teal-to-violet aurora colors.
@@ -15,7 +15,7 @@ with data rendered in glowing teal-to-violet aurora colors.
 ## Install
 
 ```bash
-pip install auroraplot
+pip install glowplot
 ```
 
 Or straight from this repo:
@@ -29,7 +29,7 @@ It pulls in `matplotlib` and `numpy` and nothing else.
 ## Quick start
 
 ```python
-import auroraplot as ap
+import glowplot as ap
 
 # A glowing line chart
 ap.glowline([6, 8, 7, 11, 9, 12], title="Weekly signups", label="new users").save("glow.png")
@@ -67,8 +67,8 @@ ramp, so the whole ring reads as one continuous gradient.
 
 ## Theming
 
-The look lives in one place — `auroraplot.AURORA` (the `Palette`) and
-`auroraplot.AURORA_CMAP` (the teal→violet→pink colormap). `apply_theme(fig, ax)`
+The look lives in one place — `glowplot.AURORA` (the `Palette`) and
+`glowplot.AURORA_CMAP` (the teal→violet→pink colormap). `apply_theme(fig, ax)`
 paints any matplotlib axes with the aurora identity, so you can style your
 own charts to match.
 

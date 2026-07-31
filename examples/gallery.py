@@ -9,7 +9,7 @@ import os
 
 import numpy as np
 
-import auroraplot as ap
+import glowplot as ap
 
 HERE = os.path.dirname(__file__)
 

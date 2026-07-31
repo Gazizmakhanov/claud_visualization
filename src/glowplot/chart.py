@@ -14,7 +14,7 @@ from .theme import AURORA
 
 
 class Chart:
-    """A finished auroraplot visualization."""
+    """A finished glowplot visualization."""
 
     def __init__(self, fig, ax):
         self.fig = fig

@@ -1,4 +1,4 @@
-"""Aurora theme: the palette and styling that give auroraplot its look.
+"""Aurora theme: the palette and styling that give glowplot its look.
 
 Every chart in the library shares one visual identity so a deck of them
 reads as a set. The colors are borrowed from the aurora borealis —
@@ -15,7 +15,7 @@ from matplotlib.colors import LinearSegmentedColormap
 
 @dataclass(frozen=True)
 class Palette:
-    """The fixed set of colors every auroraplot chart draws from."""
+    """The fixed set of colors every glowplot chart draws from."""
 
     background: str = "#0b1020"   # deep night sky
     panel: str = "#0e1428"        # a hair lighter, for framed panels

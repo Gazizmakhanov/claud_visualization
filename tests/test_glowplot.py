@@ -1,4 +1,4 @@
-"""Tests for auroraplot.
+"""Tests for glowplot.
 
 matplotlib is used in a non-interactive ('Agg') backend so these run
 headless in CI. We check the public API produces valid figures with the
@@ -11,7 +11,7 @@ matplotlib.use("Agg")
 import numpy as np
 import pytest
 
-import auroraplot as ap
+import glowplot as ap
 
 
 def test_version_and_exports():
