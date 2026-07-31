@@ -15,9 +15,22 @@ import glowplot as ap
 
 
 def test_version_and_exports():
-    assert ap.__version__ == "0.1.0"
+    assert ap.__version__ == "0.2.0"
     assert callable(ap.glowline)
+    assert callable(ap.glowhist)
     assert callable(ap.radial_bars)
+
+
+def test_glowhist_bins_into_bars():
+    chart = ap.glowhist([1, 2, 2, 3, 3, 3, 4, 5, 5], bins=5, title="Dist")
+    # Two bar() calls (halo + crisp) => 2 bars per bin.
+    assert len(chart.ax.patches) == 5 * 2
+    chart.close()
+
+
+def test_glowhist_rejects_empty():
+    with pytest.raises(ValueError):
+        ap.glowhist([])
 
 
 def test_glowline_returns_chart_with_line():
