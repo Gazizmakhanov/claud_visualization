@@ -1,70 +1,85 @@
-# interactive-viz
+# auroraplot
 
-A dependency-free SVG chart library for directly manipulating data:
+**Luminous, dark-canvas charts with a single aurora-borealis aesthetic — built on matplotlib.**
 
-- **Scrub through the data** — drag the playhead handle under the chart along the x-axis to move from one data point to the next (or use arrow keys).
-- **Adjust values on the chart** — drag any point vertically to change its value in place; the line and the value readout update live.
+`auroraplot` is a tiny Python visualization library with one job: make
+good-looking charts that all share one visual identity, with almost no
+styling code on your side. Every chart is drawn on a deep night-sky canvas
+with data rendered in glowing teal-to-violet aurora colors.
 
-No build step or framework required — it's a plain ES module you can import directly in the browser or bundle with any tool.
+<p align="center">
+  <img src="examples/glowline.png" width="48%" alt="glowline example" />
+  <img src="examples/radial.png" width="42%" alt="radial_bars example" />
+</p>
 
-## Usage
+## Install
 
-```html
-<div id="chart"></div>
-<link rel="stylesheet" href="node_modules/interactive-viz/src/style.css" />
-<script type="module">
-  import { InteractiveChart } from 'interactive-viz';
-
-  const chart = new InteractiveChart('#chart', {
-    data: [
-      { label: 'Mon', value: 12 },
-      { label: 'Tue', value: 19 },
-      { label: 'Wed', value: 8 },
-    ],
-    width: 640,
-    height: 320,
-    min: 0,
-    max: 30,
-    onScrub: (index, value) => console.log('scrubbed to', index, value),
-    onChange: (index, value) => console.log('point changed', index, value),
-  });
-</script>
+```bash
+pip install auroraplot
 ```
 
-`data` can also be a plain array of numbers (`[12, 19, 8]`), in which case labels default to the index.
+Or straight from this repo:
 
-### Options
-
-| Option     | Default                                       | Description                                          |
-| ---------- | ---------------------------------------------- | ----------------------------------------------------- |
-| `data`     | `[]`                                            | Array of numbers or `{ label, value }` objects        |
-| `width`    | `640`                                           | SVG viewBox width                                     |
-| `height`   | `360`                                           | SVG viewBox height                                    |
-| `margin`   | `{ top: 24, right: 24, bottom: 48, left: 48 }`   | Plot margins                                          |
-| `min`/`max`| derived from data                               | Value domain; also the drag clamp range               |
-| `step`     | `null` (continuous)                             | Snap increment when dragging/adjusting a point's value |
-| `onScrub`  | `() => {}`                                      | Called with `(index, value, data)` when the playhead moves |
-| `onChange` | `() => {}`                                      | Called with `(index, value, data)` when a point's value changes |
-
-### API
-
-- `chart.setValue(index, value)` — set a point's value programmatically
-- `chart.setPlayheadIndex(index)` — move the playhead programmatically
-- `chart.getData()` — returns a copy of the current data
-- `chart.destroy()` — removes the chart from its container
-
-## Demo
-
-Open `demo/index.html` with any static file server (it uses ES module imports, so it must be served over `http://`, not opened via `file://`):
-
+```bash
+pip install git+https://github.com/gazizmakhanov/claud_visualization.git
 ```
-npx serve demo
+
+It pulls in `matplotlib` and `numpy` and nothing else.
+
+## Quick start
+
+```python
+import auroraplot as ap
+
+# A glowing line chart
+ap.glowline([6, 8, 7, 11, 9, 12], title="Weekly signups", label="new users").save("glow.png")
+
+# A circular bar chart
+days   = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+visits = [820, 932, 901, 934, 1290, 1330, 1120]
+ap.radial_bars(days, visits, title="Visits by day").save("radial.png")
 ```
+
+Every plotting function returns a `Chart` — a thin handle around the
+matplotlib figure — so you can `.save(path)`, `.show()`, or keep tweaking
+via `chart.fig` / `chart.ax`.
+
+## The two signature visualizations
+
+### `glowline(x, y=None, *, color, title, label, glow)`
+
+A line chart where the line is stroked several times — each pass wider and
+fainter — so it reads as **light bleeding into the dark canvas** rather than
+a flat pen stroke. A vertical gradient under the curve fades the aurora
+color to transparent, giving the line mass without a heavy fill. A single
+bright dot marks the latest point.
+
+*Aesthetic intent:* make a single trend feel alive and focal on a dark
+dashboard. Pass one sequence to plot it against its index, or `x, y`.
+
+### `radial_bars(categories, values, *, title, start, gap)`
+
+A bar chart wrapped around a ring. It trades a little precise
+comparability for a lot of visual rhythm — the eye follows the sweep of the
+circle — which suits **ranked or cyclical data** (top-N lists, hours of a
+day, days of a week). Each bar is colored by its position along the aurora
+ramp, so the whole ring reads as one continuous gradient.
+
+## Theming
+
+The look lives in one place — `auroraplot.AURORA` (the `Palette`) and
+`auroraplot.AURORA_CMAP` (the teal→violet→pink colormap). `apply_theme(fig, ax)`
+paints any matplotlib axes with the aurora identity, so you can style your
+own charts to match.
 
 ## Development
 
-```
-npm test
+```bash
+pip install -e ".[dev]"
+pytest                    # 7 tests, headless (Agg backend)
+python examples/gallery.py   # regenerate the README images
 ```
 
-Pure scale/math helpers (`createLinearScale`, `clamp`, `nearestIndex`) are unit tested in `test/scale.test.js`. Drag interactions are exercised via the live demo since they depend on pointer events and layout.
+## License
+
+MIT
